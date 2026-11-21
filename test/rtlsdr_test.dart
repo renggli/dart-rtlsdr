@@ -23,7 +23,7 @@ void main() {
   group('constructors', () {
     test('no devices', () {
       bindings = TestBindings(getDeviceCount: () => 0);
-      check(RtlSdr.devices).isEmpty();
+      check(RtlSdr.devices).isEmpty;
     });
 
     test('multiple devices', () {
@@ -56,7 +56,7 @@ void main() {
       check(device)
         ..index.equals(0)
         ..name.equals('Name 0')
-        ..isValid.isTrue();
+        ..isValid.isTrue;
       check(device.toString()).equals('RtlSdr{0, Name 0}');
     });
 
@@ -64,8 +64,8 @@ void main() {
       bindings = TestBindings(
         getDeviceUsbStrings: (index, manufacturer, product, serial) {
           put(manufacturer, 'Manufacturer $index');
-          check(product == nullptr).isTrue();
-          check(serial == nullptr).isTrue();
+          check(product == nullptr).isTrue;
+          check(serial == nullptr).isTrue;
           return 0;
         },
       );
@@ -76,9 +76,9 @@ void main() {
     test('product', () {
       bindings = TestBindings(
         getDeviceUsbStrings: (index, manufacturer, product, serial) {
-          check(manufacturer == nullptr).isTrue();
+          check(manufacturer == nullptr).isTrue;
           put(product, 'Product $index');
-          check(serial == nullptr).isTrue();
+          check(serial == nullptr).isTrue;
           return 0;
         },
       );
@@ -89,8 +89,8 @@ void main() {
     test('serial', () {
       bindings = TestBindings(
         getDeviceUsbStrings: (index, manufacturer, product, serial) {
-          check(manufacturer == nullptr).isTrue();
-          check(product == nullptr).isTrue();
+          check(manufacturer == nullptr).isTrue;
+          check(product == nullptr).isTrue;
           put(serial, 'Serial $index');
           return 0;
         },
@@ -102,7 +102,7 @@ void main() {
     test('valid', () {
       bindings = TestBindings(getDeviceName: (index) => ''.toNativeUtf8());
       final device = RtlSdr(4);
-      check(device).isValid.isFalse();
+      check(device).isValid.isFalse;
     });
   });
 
@@ -110,7 +110,7 @@ void main() {
     test('initially closed', () {
       bindings = TestBindings();
       final device = RtlSdr();
-      check(device).isClosed.isTrue();
+      check(device).isClosed.isTrue;
     });
 
     test('successful open', () {
@@ -123,7 +123,7 @@ void main() {
       );
       final device = RtlSdr(42);
       device.open();
-      check(device).isClosed.isFalse();
+      check(device).isClosed.isFalse;
     });
 
     test('failing to open', () {
@@ -136,7 +136,7 @@ void main() {
           .throws<RtlSdrException>()
           .message
           .equals('Unable to open device 0');
-      check(device).isClosed.isTrue();
+      check(device).isClosed.isTrue;
     });
   });
 
